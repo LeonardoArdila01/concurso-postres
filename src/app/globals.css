@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --wine: #6b1d2f;
+  --wine-dark: #4d1220;
+  --wine-light: #8b263e;
+  --pine: #1b4332;
+  --pine-light: #2d6a4f;
+  --cream: #fdf8f0;
+  --cream-soft: #f5ecdc;
+  --gold: #d4af37;
+  --gold-soft: #f3e5ab;
+  --gold-dark: #947214;
+}
+
+@theme inline {
+  --color-wine: var(--wine);
+  --color-wine-dark: var(--wine-dark);
+  --color-wine-light: var(--wine-light);
+  --color-pine: var(--pine);
+  --color-pine-light: var(--pine-light);
+  --color-cream: var(--cream);
+  --color-cream-soft: var(--cream-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-dark: var(--gold-dark);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+body {
+  background-color: var(--cream);
+  color: #2b1b1e;
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.5s ease-in-out infinite;
+}
