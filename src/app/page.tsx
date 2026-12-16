@@ -17,8 +17,8 @@ export default function HomePage() {
             Dulce Novena
           </h1>
           <p className="mt-2 text-sm sm:text-base text-cream-soft/90 max-w-md mx-auto">
-            Competencia culinaria de postres · 4 días de sabor, creatividad y
-            espíritu navideño.
+            Competencia culinaria de postres · Sabor, creatividad y espíritu
+            navideño.
           </p>
         </div>
       </header>

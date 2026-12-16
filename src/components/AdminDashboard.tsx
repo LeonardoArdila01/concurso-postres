@@ -566,7 +566,7 @@ export function AdminDashboard() {
           <div>
             <h2 className="font-serif text-lg font-bold text-wine-dark flex items-center gap-2">
               <Edit3 className="w-4 h-4 text-wine" />
-              Editar nombres de los 4 días / postres
+              Editar nombres de los postres / días
             </h2>
             <p className="text-xs text-[#6E595C]">
               Personaliza el nombre de cada postre antes o durante las novenas.

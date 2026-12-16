@@ -64,13 +64,14 @@ create policy "Public can insert votes"
   to anon, authenticated
   with check (true);
 
--- 4. Datos iniciales (4 días de novenas - editables luego desde /admin o aquí)
+-- 4. Datos iniciales (5 postres - editables luego desde /admin o aquí)
 insert into public.desserts (id, day_number, day_label, name, author, active)
 values
-  ('dia-1', 1, 'Día 1', 'Postre Día 1 — Tres Leches Navideño', 'Equipo Día 1', true),
-  ('dia-2', 2, 'Día 2', 'Postre Día 2 — Cheesecake de Frutos Rojos', 'Equipo Día 2', true),
-  ('dia-3', 3, 'Día 3', 'Postre Día 3 — Tiramisú de Especias', 'Equipo Día 3', true),
-  ('dia-4', 4, 'Día 4', 'Postre Día 4 — Natilla & Buñuelo Gourmet', 'Equipo Día 4', true)
+  ('dia-1', 1, 'Día 1', 'Postre Doc David y Lili', 'Doc David y Lili', true),
+  ('dia-2', 2, 'Día 2', 'Postre Jefe Natha y Brigith', 'Jefe Natha y Brigith', true),
+  ('dia-3', 3, 'Día 3', 'Postre Doc Mirtza y Derly', 'Doc Mirtza y Derly', true),
+  ('dia-4', 4, 'Día 4', 'Postre Doc Sergio y Alejandra', 'Doc Sergio y Alejandra', true),
+  ('dia-5', 5, 'Día 5', 'Postre Doc Javier y Flor', 'Doc Javier y Flor', true)
 on conflict (id) do nothing;
 
 -- 5. Habilitar Realtime para actualizaciones en vivo en /admin
