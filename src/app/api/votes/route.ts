@@ -32,14 +32,16 @@ export async function GET(request: Request) {
   }
 }
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as Partial<VoteInput>;
 
     const voterRaw = typeof body.voterRaw === "string" ? body.voterRaw.trim() : "";
-    if (voterRaw.length < 2) {
+    if (!EMAIL_REGEX.test(voterRaw)) {
       return NextResponse.json(
-        { error: "Por favor ingresa tu nombre o correo electrónico." },
+        { error: "Por favor ingresa un correo electrónico válido." },
         { status: 400 }
       );
     }

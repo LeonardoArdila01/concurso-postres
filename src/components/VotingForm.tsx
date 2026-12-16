@@ -34,6 +34,7 @@ const INITIAL_SCORES: ScoresState = {
 };
 
 const STORAGE_VOTER_KEY = "dulce_novena_voter";
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function VotingForm({ initialDesserts }: VotingFormProps) {
   const activeDesserts = initialDesserts.filter((d) => d.active);
@@ -95,8 +96,8 @@ export function VotingForm({ initialDesserts }: VotingFormProps) {
     setErrorMsg(null);
 
     const cleanVoter = voterRaw.trim();
-    if (cleanVoter.length < 2) {
-      setErrorMsg("Por favor escribe tu nombre o correo electrónico.");
+    if (!EMAIL_REGEX.test(cleanVoter)) {
+      setErrorMsg("Por favor ingresa un correo electrónico válido (ej: nombre@gmail.com).");
       return;
     }
 
@@ -232,15 +233,15 @@ export function VotingForm({ initialDesserts }: VotingFormProps) {
             htmlFor="voter-input"
             className="block text-sm font-semibold text-wine-dark mb-1.5"
           >
-            Tu nombre o correo de la oficina{" "}
-            <span className="text-wine">*</span>
+            Tu correo electrónico <span className="text-wine">*</span>
           </label>
           <input
             id="voter-input"
-            type="text"
+            type="email"
+            inputMode="email"
             required
             autoComplete="email"
-            placeholder="Ej: camila.perez@empresa.com"
+            placeholder="Ej: tu.correo@gmail.com"
             value={voterRaw}
             onChange={(e) => {
               setVoterRaw(e.target.value);
@@ -249,7 +250,7 @@ export function VotingForm({ initialDesserts }: VotingFormProps) {
             className="w-full rounded-2xl border border-[#DFD2C0] bg-cream/60 px-4 py-3.5 text-base text-[#2B1B1E] placeholder:text-[#9D8A8D] focus:border-wine focus:bg-white focus:outline-none focus:ring-2 focus:ring-wine/20 transition"
           />
           <p className="mt-1 text-xs text-[#7A6467]">
-            Solo se permite 1 voto por persona para cada postre.
+            Solo se permite 1 voto por correo para cada postre.
           </p>
         </div>
 
